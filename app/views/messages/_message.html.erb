@@ -1,0 +1,13 @@
+
+<div id="<%= dom_id(message) %>" class="p-2 border-b flex items-start gap-3">
+  <div class="flex-1">
+    <div class="text-sm font-medium text-gray-800">
+      <%= message.user.full_name %>
+      <span class="text-xs text-gray-400 ml-2"><%= message.created_at.strftime("%H:%M %d-%b-%Y") %></span>
+    </div>
+
+    <div class="mt-1 text-sm text-gray-700">
+      <%= simple_format(h(message.body)) %>
+    </div>
+  </div>
+</div>

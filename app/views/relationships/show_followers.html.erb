@@ -1,0 +1,16 @@
+<div class="max-w-3xl mx-auto py-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-4">Followers</h2>
+
+  <% if @followers_array.any? %>
+    <div class="flex flex-wrap gap-3">
+      <% @followers_array.each do |follower| %>
+        <div class="bg-gray-100 px-4 py-2 rounded-full shadow-sm">
+          <%= follower.full_name %>
+          <%= link_to "View Profile", user_path(follower), class: "text-blue-600 hover:underline ml-2" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-gray-500">No one is following you yet.</p>
+  <% end %>
+</div>

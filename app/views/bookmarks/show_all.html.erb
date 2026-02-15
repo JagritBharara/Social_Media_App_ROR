@@ -1,0 +1,31 @@
+<%# app/views/bookmarks/show_all.html.erb %>
+
+<div class="max-w-4xl mx-auto py-8 px-4">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">Your Bookmarked Posts</h1>
+
+  <% if @bookmarked_posts.any? %>
+    <ul class="space-y-4">
+      <% @bookmarked_posts.each do |bookmark| %>
+        <li class="flex items-center justify-between bg-white shadow-sm rounded-lg p-4 hover:bg-gray-50 transition">
+          <div>
+            <p class="text-lg font-medium text-gray-900">
+              Title: <%= bookmark.title %>
+            </p>
+          </div>
+          <div>
+            <%= link_to "View Post",
+              post_path(bookmark),
+              class: "px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md shadow hover:bg-indigo-700" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="text-center py-12 border border-dashed border-gray-300 rounded-lg">
+      <p class="text-gray-500">You don’t have any bookmarks yet.</p>
+      <%= link_to "Browse Posts",
+        posts_path,
+        class: "mt-4 inline-block px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md shadow hover:bg-indigo-700" %>
+    </div>
+  <% end %>
+</div>

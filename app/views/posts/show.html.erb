@@ -1,0 +1,110 @@
+<%# Success / notice message %>
+<%= javascript_include_tag "posts/show" %>
+<% if notice.present? %>
+  <p class="mb-6 rounded-md bg-green-50 p-4 text-green-700">
+    <%= notice %>
+  </p>
+<% end %>
+
+<div class="max-w-2xl mx-auto py-8 space-y-6">
+  <!-- Post content -->
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <%= render @post %>
+
+    <% if @post.images.attached? %>
+      <div id="image-slider" class="relative w-full max-w-md mx-auto mt-4">
+        <div class="overflow-hidden rounded-md border">
+          <% @post.images.each_with_index do |image, idx| %>
+            <%= image_tag image, class: "slider-image h-64 w-full object-cover rounded-md border transition-all duration-300 ease-in-out", style: (idx == 0 ? "" : "display:none;") %>
+          <% end %>
+        </div>
+        <button id="prev-btn" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700 text-white px-2 py-1 rounded-full shadow-md">&lt;</button>
+        <button id="next-btn" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700 text-white px-2 py-1 rounded-full shadow-md">&gt;</button>
+      </div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+          const images = document.querySelectorAll("#image-slider .slider-image");
+          let current = 0;
+          function showImage(idx) {
+            images.forEach((img, i) => img.style.display = i === idx ? "" : "none");
+          }
+          document.getElementById("prev-btn").onclick = function() {
+            current = (current - 1 + images.length) % images.length;
+            showImage(current);
+          };
+          document.getElementById("next-btn").onclick = function() {
+            current = (current + 1) % images.length;
+            showImage(current);
+          };
+        });
+      </script>
+    <% end %>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="flex flex-wrap items-center gap-4">
+    <!-- View Author -->
+    <%= link_to "View Author",
+          user_path(@post.user),
+          class: "inline-flex items-center rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-black shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2" %>
+
+    <% if Current.user.id == @post[:user_id] %>
+      <%= link_to "Edit this post",
+            edit_post_path(@post),
+            class: "inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+
+      <%= button_to "Destroy this post",
+            @post,
+            method: :delete,
+            data: { confirm: "Are you sure?" },
+            class: "inline-flex items-center rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" %>
+    <% end %>
+
+    <%= link_to "Back to posts",
+          posts_path,
+          class: "text-gray-700 hover:text-gray-900 font-medium" %>
+
+    <%= button_to "LIKE POST",
+          post_like_path(@post), method: :get,
+          class: "inline-flex items-center rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" %>
+    <span class="text-gray-800 font-medium"><%= @post.likes.count %></span>
+
+    <%# --- Bookmark / Remove Bookmark --- %>
+    <% if Current.user.bookmarked_by.include?(@post) %>
+      <%= button_to "Remove Bookmark",
+            post_destroy_bookmark_path(@post), method: :put,
+            data: { confirm: "Are you sure you want to remove this bookmark?" },
+            class: "inline-flex items-center rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" %>
+    <% else %>
+      <%= button_to "Bookmark",
+            post_add_bookmark_path,
+            class: "inline-flex items-center rounded-md bg-yellow-400 px-4 py-2 text-sm font-semibold text-black shadow-md hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2" %>
+    <% end %>
+  </div>
+
+  <!-- Comments -->
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Comments</h2>
+
+    <% if authenticated? %>
+      <%= form_with(url: add_comment_post_path(@post), method: :patch, local: true, class: "space-y-4", remote: true) do |f| %>
+        <div id="id1">
+          <%= f.label :body, "Add a comment", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.text_area :body,
+                rows: 3,
+                class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+        </div>
+
+        <%= f.submit "Comment",
+              class: "inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+      <% end %>
+    <% else %>
+      <p class="text-gray-600">
+        <%= link_to "Login", new_session_path, class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+        or
+        <%= link_to "Sign up", new_user_path, class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+        to comment.
+      </p>
+    <% end %>
+  </div>
+</div>

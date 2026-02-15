@@ -1,0 +1,22 @@
+- content_for :title, "New Post"
+%h1 EJHFLSD
+
+%table
+  %thead 
+    %tr 
+      %th Company
+      %th Location
+      %th Tenure
+  %tbody
+    %tr 
+      %th reddoorz
+      %th indonesia
+      %th forever
+.max-w-2xl.mx-auto.py-8
+  %h1.text-2xl.font-bold.text-gray-900.mb-6 New Post
+
+  .bg-white.rounded-xl.border.border-gray-200.p-6.shadow-sm
+    = render "form", post: @post
+
+  .mt-6
+    = link_to "Back to posts", posts_path, class: "text-gray-600 hover:text-gray-800 font-medium"

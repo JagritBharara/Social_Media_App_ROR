@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Blog App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (optional) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+<nav class="bg-white shadow-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Left side: Logo -->
+      <div class="flex items-center space-x-6">
+        <%= link_to "Blog App", posts_path, class: "text-lg font-bold text-indigo-600 hover:text-indigo-800" %>
+      </div>
+
+      <!-- Right side: Navigation buttons -->
+      <div class="flex items-center space-x-4">
+        <% if authenticated? %>
+          <%= link_to "Profile",
+                user_path(Current.user),
+                class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-blue shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+
+          <%= link_to "Followers",
+                user_show_followers_path(Current.user),
+                class: "inline-flex items-center rounded-md bg-green-600 px-3 py-1.5 text-sm font-semibold text-blue shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2" %>
+
+          <%= link_to "Following",
+                user_show_followings_path(Current.user),
+                class: "inline-flex items-center rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-blue shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" %>
+
+          <%= button_to "Log out",
+                session_path,
+                method: :delete,
+                class: "inline-flex items-center rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" %>
+        <% else %>
+          <%= link_to "Login", new_session_path, class: "text-sm font-medium text-indigo-600 hover:underline" %>
+          <%= link_to "Sign Up",  sign_up_path, class: "text-sm font-medium text-indigo-600 hover:underline" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
+    <!-- Page content -->
+    <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
